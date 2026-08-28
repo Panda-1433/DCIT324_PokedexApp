@@ -63,3 +63,37 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+export const PokemonTypeColors: Record<string, string> = {
+  grass: '#74CB48',
+  fire: '#F57D31',
+  water: '#6493EB',
+  electric: '#F9CF30',
+  bug: '#A7B723',
+  normal: '#AAA67F',
+  poison: '#A43E9E',
+  ground: '#DEC16B',
+  fairy: '#E69EAC',
+  fighting: '#C12C28',
+  psychic: '#FB5584',
+  rock: '#B69E31',
+  ghost: '#70559B',
+  ice: '#9AD6DF',
+  dragon: '#7037FF',
+  dark: '#75574C',
+  steel: '#B7B9D0',
+  flying: '#A891EC',
+};
+
+export function getTypeColor(type?: string): string {
+  if (!type) return '#AAA67F';
+  const key = type.toLowerCase();
+  return PokemonTypeColors[key] || '#AAA67F';
+}
+
+export function getTypeCardBackground(type?: string, isDark: boolean = false): string {
+  const baseColor = getTypeColor(type);
+  // Soft pastel/card background tint
+  return isDark ? `${baseColor}22` : `${baseColor}15`;
+}
+
